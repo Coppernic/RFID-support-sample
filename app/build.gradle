@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'fr.coppernic.sample.rfidsupport'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "fr.coppernic.sample.rfidsupport"
+        minSdk 28
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            // The library keeps its public API usable under R8/ProGuard through its own
+            // consumer rules, so no extra keep rule is required in the sample.
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+
+    // ---------------------------------------------------------------------------------------------
+    // Coppernic rfid-support library.
+    //
+    // Declare only the modules you actually use:
+    //   - support : the easy-to-use builder (RfidCommunicationBuilder) -- always required
+    //   - core    : configurations, models and utilities               -- always required
+    //   - the hardware module(s) for the reader(s) you target: ask / hid / nfc / wedge
+    //
+    // Each hardware module pulls its own Coppernic SDKs (CpcAsk, CpcPcsc, CpcCore, AndroidUtils...)
+    // transitively, so you do NOT declare them yourself.
+    // ---------------------------------------------------------------------------------------------
+    implementation "fr.coppernic.lib.rfid:support:$rfidSupportVersion"
+    implementation "fr.coppernic.lib.rfid:core:$rfidSupportVersion"
+
+    // This sample demonstrates every reader family, so it declares them all.
+    // In your own app, keep only the ones you need.
+    implementation "fr.coppernic.lib.rfid:nfc:$rfidSupportVersion"
+    implementation "fr.coppernic.lib.rfid:ask:$rfidSupportVersion"
+    implementation "fr.coppernic.lib.rfid:hid:$rfidSupportVersion"
+    implementation "fr.coppernic.lib.rfid:wedge:$rfidSupportVersion"
+
+    // Standard AndroidX / Material UI dependencies used by the sample screen.
+    implementation 'androidx.core:core-ktx:1.9.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
+}

@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">RFID Support Sample</string>
+
+    <string name="reader_label">Reader family</string>
+    <string name="config_label">Card configuration</string>
+    <string name="start">Start listening</string>
+    <string name="stop">Stop</string>
+
+    <string name="status_idle">Pick a reader, then press "Start listening" and present a card.</string>
+    <string name="status_scanning">Listening… present a card to the reader.</string>
+    <string name="status_waiting_badge">Waiting for a badge…</string>
+
+    <string name="license_missing">No trial license found.\n\nCopy the license file provided by Coppernic to:\napp/src/main/assets/license-config.json\n\nWithout a valid license every reader is denied.</string>
+</resources>

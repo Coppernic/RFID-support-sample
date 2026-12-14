@@ -1,0 +1,9 @@
+Place your Coppernic trial license here, named exactly:
+
+    license-config.json
+
+Coppernic provides this file through a separate channel. It is git-ignored on purpose
+(see .gitignore) so it is never committed to a public repository.
+
+Without a valid license, every reader is denied and listen() emits a Result.failure
+of type LICENSE_DENIED.

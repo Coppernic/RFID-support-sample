@@ -1,0 +1,32 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // Local Maven cache (~/.m2). Lets you build against a version of rfid-support you published
+        // locally with `./gradlew publishToMavenLocal` (e.g. a pre-release build). Checked first.
+        mavenLocal()
+
+        google()
+        mavenCentral()
+
+        // Coppernic public Maven repositories.
+        // They host the rfid-support artifacts and the Coppernic SDKs (CpcAsk, CpcPcsc, CpcCore...)
+        // that the reader modules pull transitively. Read access is public (no credentials needed).
+        maven { url 'https://nexus.coppernic.fr/repository/libs-release-coppernic' }
+        maven { url 'https://nexus.coppernic.fr/repository/libs-release' }
+        maven { url 'https://nexus.coppernic.fr/repository/maven-releases' }
+
+        // Some transitive dependencies of the Coppernic SDKs are published on JitPack.
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+rootProject.name = "rfidsupport-sample"
+include ':app'
